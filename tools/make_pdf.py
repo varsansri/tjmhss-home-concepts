@@ -107,10 +107,12 @@ def desktop_pages(slug, n, name):
 def mobile_page(slug, n, name):
     m = Image.open(SHOTS / f"{slug}-mob.png").convert("RGB")
     m = m.crop((0, 60, m.width, m.height))
-    per_page = 4
-    cw = (W - 40 - 20 * (per_page - 1)) // per_page
-    col_h = int((H - 140) * m.width / cw)
-    cols = -(-m.height // col_h)
+    for per_page in (4, 5, 6):  # fit the phone view on one page when possible
+        cw = (W - 40 - 20 * (per_page - 1)) // per_page
+        col_h = int((H - 140) * m.width / cw)
+        cols = -(-m.height // col_h)
+        if cols <= per_page:
+            break
     out = []
     for start in range(0, cols, per_page):
         pg = Image.new("RGB", (W, H), (243, 245, 248))
