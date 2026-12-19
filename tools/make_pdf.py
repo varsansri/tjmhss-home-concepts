@@ -1,0 +1,140 @@
+"""Builds TJMHSS-home-page-options.pdf from full-page screenshots.
+
+Run tools/shoot.js first (with BASE set to the live GitHub Pages URL so the
+Google map loads). Pages are A4 portrait at 150 dpi.
+"""
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parent.parent
+SHOTS = ROOT / "_shots"
+URL = "https://varsansri.github.io/tjmhss-home-concepts/"
+W, H = 1240, 1754
+NAVY, RED, MUTED = (14, 23, 52), (239, 68, 68), (91, 100, 116)
+OPTS = [
+    ("1-sunny-classroom", "Option 1", "Sunny Classroom",
+     "Closest to today's page: same sections, bright photo collage, coloured stage cards, photo grid, light doodles."),
+    ("2-campus-story", "Option 2", "Campus Story",
+     "Photo first: full-width campus photo with toppers, big photo stories per stage, activities slider, Proud Moments wall."),
+    ("3-playful-notebook", "Option 3", "Playful Notebook",
+     "Most colourful: notebook paper, taped photo prints, hand-written notes, stage tabs, chalkboard Chairman's note."),
+]
+
+
+def font(size, bold=False):
+    for name in (["arialbd.ttf"] if bold else ["arial.ttf"]):
+        try:
+            return ImageFont.truetype(name, size)
+        except OSError:
+            pass
+    return ImageFont.load_default()
+
+
+def wrap(draw, text, f, width):
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        t = (cur + " " + w).strip()
+        if draw.textlength(t, font=f) <= width:
+            cur = t
+        else:
+            lines.append(cur)
+            cur = w
+    lines.append(cur)
+    return lines
+
+
+def header(draw, left, right):
+    draw.rectangle((0, 0, W, 70), fill=NAVY)
+    draw.text((40, 22), left, font=font(24, True), fill="white")
+    tw = draw.textlength(right, font=font(20))
+    draw.text((W - 40 - tw, 25), right, font=font(20), fill=(201, 209, 227))
+
+
+def cover():
+    pg = Image.new("RGB", (W, H), "white")
+    d = ImageDraw.Draw(pg)
+    d.rectangle((0, 0, W, 560), fill=NAVY)
+    logo = Image.open(ROOT / "assets/site/logo.png").convert("RGBA")
+    logo.thumbnail((360, 150))
+    card = Image.new("RGB", (logo.width + 60, logo.height + 40), "white")
+    card.paste(logo, (30, 20), logo)
+    pg.paste(card, ((W - card.width) // 2, 80))
+    t = "New home page: 3 design options"
+    d.text(((W - d.textlength(t, font=font(56, True))) // 2, 300), t, font=font(56, True), fill="white")
+    for i, line in enumerate(wrap(d, "Thiru Janarthana Matriculation Higher Secondary School, tjmhss.in. "
+                                     "Only the home page changes; the menu, footer, fonts and colours stay the same as the rest of the site.",
+                                  font(26), 960)):
+        d.text(((W - d.textlength(line, font=font(26))) // 2, 390 + i * 38), line, font=font(26), fill=(201, 209, 227))
+    y = 620
+    for i, (slug, n, name, blurb) in enumerate(OPTS):
+        th = Image.open(SHOTS / f"{slug}-desk.png").convert("RGB").crop((0, 34, 1366, 934))
+        th.thumbnail((420, 300))
+        pg.paste(th, (60, y))
+        d.rectangle((60, y, 60 + th.width, y + th.height), outline=(231, 233, 238), width=2)
+        d.text((520, y + 20), n.upper(), font=font(22, True), fill=RED)
+        d.text((520, y + 52), name, font=font(42, True), fill=NAVY)
+        for j, line in enumerate(wrap(d, blurb, font(24), 640)):
+            d.text((520, y + 112 + j * 34), line, font=font(24), fill=MUTED)
+        y += th.height + 50
+    d.text((60, H - 90), "View them live: " + URL, font=font(24, True), fill=NAVY)
+    d.text((60, H - 55), "Prepared by MI Media Labs. Preview only, not the live site.", font=font(20), fill=MUTED)
+    return pg
+
+
+def desktop_pages(slug, n, name):
+    shot = Image.open(SHOTS / f"{slug}-desk.png").convert("RGB")
+    shot = shot.crop((0, 34, shot.width, shot.height))  # drop the preview strip
+    scale = (W - 80) / shot.width
+    shot = shot.resize((W - 80, int(shot.height * scale)), Image.LANCZOS)
+    room = H - 70 - 60
+    total = max(1, round(shot.height / room))
+    if shot.height > total * room:  # shrink a little rather than add a near-empty page
+        f = total * room / shot.height
+        shot = shot.resize((int(shot.width * f), total * room), Image.LANCZOS)
+    pages, y, k = [], 0, 1
+    while y < shot.height:
+        pg = Image.new("RGB", (W, H), "white")
+        d = ImageDraw.Draw(pg)
+        header(d, f"{n} · {name}", f"Computer view · page {k} of {total}")
+        part = shot.crop((0, y, shot.width, min(shot.height, y + room)))
+        pg.paste(part, ((W - part.width) // 2, 100))
+        pages.append(pg)
+        y += room
+        k += 1
+    return pages
+
+
+def mobile_page(slug, n, name):
+    m = Image.open(SHOTS / f"{slug}-mob.png").convert("RGB")
+    m = m.crop((0, 60, m.width, m.height))
+    per_page = 4
+    cw = (W - 40 - 20 * (per_page - 1)) // per_page
+    col_h = int((H - 140) * m.width / cw)
+    cols = -(-m.height // col_h)
+    out = []
+    for start in range(0, cols, per_page):
+        pg = Image.new("RGB", (W, H), (243, 245, 248))
+        d = ImageDraw.Draw(pg)
+        header(d, f"{n} · {name}", "Phone view")
+        chunk = list(range(start, min(cols, start + per_page)))
+        for i, c in enumerate(chunk):
+            part = m.crop((0, c * col_h, m.width, min(m.height, (c + 1) * col_h)))
+            sc = cw / part.width
+            part = part.resize((cw, int(part.height * sc)), Image.LANCZOS)
+            pg.paste(part, (20 + i * (cw + 20), 100))
+        out.append(pg)
+    return out
+
+
+def main():
+    pages = [cover()]
+    for slug, n, name, _ in OPTS:
+        pages += desktop_pages(slug, n, name)
+        pages += mobile_page(slug, n, name)
+    out = ROOT / "TJMHSS-home-page-options.pdf"
+    pages[0].save(out, save_all=True, append_images=pages[1:], resolution=150, quality=82)
+    print(out, len(pages), "pages", out.stat().st_size // 1024, "KB")
+
+
+if __name__ == "__main__":
+    main()
