@@ -1,0 +1,245 @@
+<style>
+.hero{position:relative;background:var(--cream);overflow:hidden;padding:64px 0 72px}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#F2DFA6 1.4px,transparent 1.4px);background-size:22px 22px;opacity:.55}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
+.hero .tag{display:inline-block;background:#fff;border:2px solid var(--navy);border-radius:999px;padding:6px 16px;font-weight:600;font-size:14px;margin-bottom:20px}
+.hero h1{font-size:clamp(34px,4.2vw,56px);font-weight:700}
+.hero h1 .hl{position:relative;white-space:nowrap}
+.hero h1 .hl img{position:absolute;left:-2%;bottom:-10px;width:104%;height:18px}
+.hero .lead{font-size:19px;color:var(--muted);margin:22px 0 30px;max-width:520px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.collage{position:relative;height:500px}
+.collage figure{position:absolute;margin:0;border-radius:26px;overflow:hidden;box-shadow:0 18px 40px rgba(14,23,52,.16);border:6px solid #fff}
+.collage figure img{width:100%;height:100%;object-fit:cover}
+.collage .a{left:0;top:0;width:72%;height:62%}
+.collage .b{right:0;top:28%;width:52%;height:46%;transform:rotate(3deg)}
+.collage .c{left:10%;bottom:0;width:44%;height:38%;transform:rotate(-3deg)}
+.chip{position:absolute;z-index:3;background:#fff;border-radius:16px;padding:10px 14px;font-weight:700;font-size:14px;box-shadow:0 10px 24px rgba(14,23,52,.14);display:flex;align-items:center;gap:8px;color:var(--navy)}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+.toppers{padding:70px 0 30px}
+.toppers .wrap{display:grid;grid-template-columns:.9fr 1fr 1fr;gap:28px;align-items:stretch}
+.toppers .intro{background:var(--yellow-soft);border-radius:var(--r);padding:34px;position:relative;overflow:hidden}
+.toppers .intro h2{font-size:34px}
+.toppers .intro p{color:var(--muted);margin-top:12px}
+.topper{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:grid;grid-template-columns:150px 1fr;align-items:center;box-shadow:0 8px 24px rgba(14,23,52,.06)}
+.topper img{width:150px;height:100%;min-height:200px;object-fit:cover;object-position:top}
+.topper div{padding:22px}
+.topper .yr{font-size:13px;font-weight:700;color:var(--red);letter-spacing:.06em}
+.topper .nm{font-size:22px;font-weight:700;color:var(--navy);margin:6px 0}
+.topper .mk{font-size:30px;font-weight:700;color:var(--navy)}
+.topper .mk small{font-size:16px;color:var(--muted)}
+
+.sec-head{text-align:center;max-width:680px;margin:0 auto 40px;position:relative}
+.sec-head h2{font-size:clamp(30px,3.2vw,42px)}
+.sec-head p{color:var(--muted);margin-top:12px;font-size:17px}
+
+.journey{padding:70px 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.stage{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 10px 30px rgba(14,23,52,.08);display:flex;flex-direction:column;border-top:8px solid var(--c)}
+.stage img{height:220px;width:100%;object-fit:cover}
+.stage .in{padding:24px 26px 28px;display:flex;flex-direction:column;flex:1}
+.stage h3{font-size:24px;display:flex;align-items:center;gap:10px}
+.stage h3 span{background:var(--cs);color:var(--navy);font-size:12px;padding:4px 10px;border-radius:999px;font-weight:700}
+.stage p{color:var(--muted);font-size:15px;margin:12px 0 20px;flex:1}
+.stage .row{display:flex;gap:12px;align-items:center}
+.stage .row a.more{font-weight:700;color:var(--red)}
+
+.life{padding:76px 0;background:var(--sky-soft);position:relative;overflow:hidden}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:16px}
+.bento figure{margin:0;position:relative;border-radius:20px;overflow:hidden}
+.bento img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.bento figure:hover img{transform:scale(1.04)}
+.bento figcaption{position:absolute;left:12px;bottom:12px;background:#fff;color:var(--navy);font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px}
+.bento .big{grid-column:span 2;grid-row:span 2}
+.bento .wide{grid-column:span 2}
+
+.chair{padding:84px 0;position:relative;overflow:hidden}
+.chair .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.chair .bar{width:54px;height:4px;background:var(--navy);margin-bottom:22px;border-radius:2px}
+.chair h2{font-size:clamp(30px,3.4vw,46px);letter-spacing:.06em}
+.chair p{color:var(--muted);margin:22px 0;font-size:17px;max-width:560px}
+.chair .nm{font-weight:700;color:var(--navy);font-size:18px}
+.chair .rl{color:var(--muted);font-size:14px}
+.chair .ph{position:relative}
+.chair .ph::before{content:"";position:absolute;inset:6% 4% 0 8%;background:var(--yellow-soft);border-radius:46% 54% 40% 60%/50% 40% 60% 50%}
+.chair .ph img{position:relative;max-width:420px;margin:0 auto}
+
+.acts{padding:20px 0 80px}
+.act-row{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.act{border-radius:20px;overflow:hidden;position:relative;aspect-ratio:3/4;background:#ddd}
+.act img{width:100%;height:100%;object-fit:cover}
+.act span{position:absolute;inset:auto 0 0 0;padding:40px 14px 14px;color:#fff;font-weight:700;font-size:18px;background:linear-gradient(transparent,rgba(14,23,52,.82))}
+
+.champs{background:var(--navy);color:#fff;padding:76px 0;position:relative;overflow:hidden}
+.champs .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
+.champs h2{color:#fff;font-size:clamp(30px,3.2vw,42px)}
+.champs p{color:#C9D1E3;margin:16px 0 26px;font-size:17px}
+.champs .grid{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:200px 200px;gap:14px}
+.champs .grid img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+.champs .grid img:first-child{grid-row:span 2}
+
+.news{padding:80px 0}
+.news-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.news-card{border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(14,23,52,.08)}
+.news-card img{height:280px;width:100%;object-fit:cover}
+.news-card .in{padding:22px 26px 26px}
+.news-card .lab{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:6px 16px;border-radius:999px;margin-bottom:12px}
+.news-card p{color:var(--muted)}
+
+@media (max-width:960px){
+  .hero .wrap,.chair .wrap,.champs .wrap{grid-template-columns:1fr}
+  .collage{height:420px}
+  .chair .ph{order:-1}.chair .ph img{max-width:300px}
+  .toppers .wrap{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+  .act-row{grid-template-columns:repeat(2,1fr)}
+  .news-grid{grid-template-columns:1fr}
+  .doodle.hide-m{display:none}
+}
+@media (max-width:520px){
+  .collage{height:340px}
+  .topper{grid-template-columns:120px 1fr}.topper img{width:120px}
+  .bento{grid-template-columns:1fr}.bento .big,.bento .wide{grid-column:auto;grid-row:auto}
+}
+</style>
+<!--BODY-->
+<section class="hero">
+  <img class="doodle float" src="../assets/doodles/sun.svg" style="width:70px;left:3%;top:30px" alt="">
+  <img class="doodle float d2 hide-m" src="../assets/doodles/plane.svg" style="width:110px;left:41%;top:40px" alt="">
+  <img class="doodle hide-m" src="../assets/doodles/squiggle-blue.svg" style="width:130px;left:6%;bottom:36px" alt="">
+  <div class="wrap">
+    <div>
+      <span class="tag">Karadivavi · VLBJ Trust</span>
+      <h1>Thiru Janarthana Matriculation Higher Secondary School, <span class="hl">Excellence, always!<img src="../assets/doodles/underline.svg" alt=""></span></h1>
+      <p class="lead">A joyful, caring campus from Kindergarten to Higher Secondary, where children learn, play and grow with confidence.</p>
+      <div class="ctas">
+        <a class="pill red" href="https://tjmhss.in/admission">Admission</a>
+        <a class="pill ghost" href="https://tjmhss.in/gallery">See our campus</a>
+      </div>
+    </div>
+    <div class="collage">
+      <figure class="a"><img src="../assets/photos/p158.jpg" alt="Kindergarten children smiling at their classroom table"></figure>
+      <figure class="b"><img src="../assets/photos/p184.jpg" alt="TJMHSS school building with trees"></figure>
+      <figure class="c"><img src="../assets/photos/p340.jpg" alt="Students working in the physics lab"></figure>
+      <div class="chip" style="right:6%;top:4%"><i style="background:var(--yellow)"></i>Kindergarten</div>
+      <div class="chip" style="right:2%;bottom:10%"><i style="background:var(--sky)"></i>Science labs</div>
+      <img class="doodle float d3" src="../assets/doodles/star.svg" style="width:54px;left:-28px;top:52%;z-index:4" alt="">
+      <img class="doodle float" src="../assets/doodles/sparkle.svg" style="width:40px;right:46%;top:-18px;z-index:4" alt="">
+    </div>
+  </div>
+</section>
+
+<section class="toppers">
+  <div class="wrap">
+    <div class="intro">
+      <img class="doodle" src="../assets/doodles/star.svg" style="width:60px;right:18px;top:18px" alt="">
+      <h2>School Toppers</h2>
+      <p>Congratulations to our board exam toppers of 2025-2026.</p>
+      <a class="pill red" style="margin-top:22px" href="https://tjmhss.in/gallery">Celebrate with us</a>
+    </div>
+    <div class="topper"><img src="../assets/site/topper-xii.jpg" alt="S. Hasitha"><div><div class="yr">XII STD TOPPER · 2025-2026</div><div class="nm">S. Hasitha</div><div class="mk">566<small>/600</small></div></div></div>
+    <div class="topper"><img src="../assets/site/topper-x.jpg" alt="Binil Nissi-E"><div><div class="yr">X STD TOPPER · 2025-2026</div><div class="nm">Binil Nissi-E</div><div class="mk">464<small>/500</small></div></div></div>
+  </div>
+</section>
+
+<section class="journey">
+  <div class="wrap">
+    <div class="sec-head">
+      <img class="doodle hide-m" src="../assets/doodles/abc.svg" style="width:100px;left:-120px;top:-10px" alt="">
+      <h2>Start Your Child’s Journey With Us</h2>
+      <p>Three stages, one caring school.</p>
+    </div>
+    <div class="cards">
+      <article class="stage" style="--c:var(--yellow);--cs:var(--yellow-soft)">
+        <img src="../assets/photos/p175.jpg" alt="Kindergarten class with their teacher" loading="lazy">
+        <div class="in"><h3>Kindergarten <span>KG</span></h3>
+        <p>Our Kindergarten offers a joyful and caring environment where young learners discover, explore, and grow. Through activity-based learning, we nurture curiosity, creativity, and confidence.</p>
+        <div class="row"><a class="pill red" href="https://tjmhss.in/admission">Admission</a><a class="more" href="https://tjmhss.in/programs">Read More →</a></div></div>
+      </article>
+      <article class="stage" style="--c:var(--sky);--cs:var(--sky-soft)">
+        <img src="../assets/photos/p364.jpg" alt="Primary students smiling at their desks" loading="lazy">
+        <div class="in"><h3>Primary School <span>Primary</span></h3>
+        <p>The first stage of formal schooling, focusing on basic literacy, numeracy, and social skills, with Tamil, English, Mathematics, Science, Social Science, Computer Science, Hindi and more.</p>
+        <div class="row"><a class="pill red" href="https://tjmhss.in/admission">Admission</a><a class="more" href="https://tjmhss.in/programs">Read More →</a></div></div>
+      </article>
+      <article class="stage" style="--c:var(--red);--cs:#FDE8E8">
+        <img src="../assets/photos/p388.jpg" alt="Higher secondary students using microscopes" loading="lazy">
+        <div class="in"><h3>Higher Secondary <span>XI–XII</span></h3>
+        <p>Classes 11 and 12 prepare students for board exams and higher studies, with Science and Arts streams and practical learning through theory and lab work.</p>
+        <div class="row"><a class="pill red" href="https://tjmhss.in/admission">Admission</a><a class="more" href="https://tjmhss.in/programs">Read More →</a></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="life">
+  <img class="doodle float hide-m" src="../assets/doodles/atom.svg" style="width:70px;right:4%;top:40px" alt="">
+  <img class="doodle hide-m" src="../assets/doodles/loop.svg" style="width:140px;left:3%;top:56px" alt="">
+  <div class="wrap">
+    <div class="sec-head"><h2>A Day at TJ</h2><p>Classrooms, labs and a green campus, in our own new photos.</p></div>
+    <div class="bento">
+      <figure class="big"><img src="../assets/photos/p297.jpg" alt="Morning assembly seen from above" loading="lazy"><figcaption>Morning assembly</figcaption></figure>
+      <figure><img src="../assets/photos/p117.jpg" alt="Young children raising their hands" loading="lazy"><figcaption>Kindergarten</figcaption></figure>
+      <figure><img src="../assets/photos/p379.jpg" alt="Chemistry lab" loading="lazy"><figcaption>Chemistry lab</figcaption></figure>
+      <figure class="wide"><img src="../assets/photos/p410.jpg" alt="Students in the computer lab" loading="lazy"><figcaption>Computer lab</figcaption></figure>
+      <figure class="wide"><img src="../assets/photos/p186.jpg" alt="Students studying under a tree" loading="lazy"><figcaption>Our campus</figcaption></figure>
+      <figure><img src="../assets/photos/p345.jpg" alt="Physics lab with a teacher" loading="lazy"><figcaption>Physics lab</figcaption></figure>
+      <figure><img src="../assets/photos/p113.jpg" alt="Primary students" loading="lazy"><figcaption>Primary</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="chair">
+  <img class="doodle hide-m" src="../assets/doodles/book.svg" style="width:80px;left:46%;top:60px" alt="">
+  <div class="wrap">
+    <div>
+      <div class="bar"></div>
+      <h2>From the Chairman’s Desk</h2>
+      <p>At VLBJ Trust, we believe education is the foundation for shaping confident minds and responsible citizens. Our mission is to provide a nurturing environment that inspires academic excellence, strong values, and lifelong learning. We remain committed to empowering every student to realize their fullest potential and contribute meaningfully to society.</p>
+      <div class="nm">Mr. N. SURYAKUMAR</div><div class="rl">Chairman · VLBJ TRUST</div>
+    </div>
+    <div class="ph"><img src="../assets/site/chairman.png" alt="Mr. N. Suryakumar, Chairman, VLBJ Trust" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="acts">
+  <div class="wrap">
+    <div class="sec-head"><h2>Extracurricular Activities</h2><p>Engage in Chess, Yoga, Art &amp; Craft, Silambam, and Karate to boost creativity, discipline, and focus.</p></div>
+    <div class="act-row">
+      <div class="act"><img src="../assets/photos/p237.jpg" alt="Karate students with trophies" loading="lazy" style="object-position:50% 30%"><span>Karate</span></div>
+      <div class="act"><img src="../assets/site/act-chess.jpg" alt="Chess" loading="lazy"><span>Chess</span></div>
+      <div class="act"><img src="../assets/site/act-art.jpg" alt="Art and craft" loading="lazy"><span>Art &amp; Craft</span></div>
+      <div class="act"><img src="../assets/site/act-yoga.jpg" alt="Yoga" loading="lazy"><span>Yoga</span></div>
+      <div class="act"><img src="../assets/site/act-silambam.jpg" alt="Silambam" loading="lazy"><span>Silambam</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="champs">
+  <img class="doodle float" src="../assets/doodles/chalk-star.svg" style="width:56px;left:4%;top:36px;opacity:.7" alt="">
+  <img class="doodle hide-m" src="../assets/doodles/chalk-swirl.svg" style="width:150px;left:24%;bottom:30px;opacity:.5" alt="">
+  <div class="wrap">
+    <div>
+      <h2>Our Champions</h2>
+      <p>Medals, trophies and certificates our students bring home, in sport, games and competitions.</p>
+      <a class="pill white" href="https://tjmhss.in/gallery">View gallery</a>
+    </div>
+    <div class="grid">
+      <img src="../assets/photos/p214.jpg" alt="Three students with a trophy and medals" loading="lazy">
+      <img src="../assets/photos/p221.jpg" alt="Boys with medals giving a thumbs up" loading="lazy">
+      <img src="../assets/photos/p218.jpg" alt="Girls with medals and certificates" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="news">
+  <div class="wrap">
+    <div class="sec-head"><h2>News &amp; Events</h2></div>
+    <div class="news-grid">
+      <a class="news-card" href="https://tjmhss.in/gallery"><img src="../assets/site/news-sports.jpg" alt="Sports Day" loading="lazy"><div class="in"><span class="lab">Sports Day</span><p>Sports Day forms an important part of our school activities. It is a day of energy, teamwork, and fun where students show their sports talents and enjoy healthy competition.</p></div></a>
+      <a class="news-card" href="https://tjmhss.in/gallery"><img src="../assets/site/news-pongal.jpg" alt="Pongal Celebration" loading="lazy"><div class="in"><span class="lab">Pongal Celebration</span><p>Students celebrate Pongal together in traditional dress, with songs, dance and festivity on campus.</p></div></a>
+    </div>
+  </div>
+</section>

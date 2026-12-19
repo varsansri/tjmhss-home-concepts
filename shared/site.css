@@ -1,0 +1,82 @@
+/* Shared shell copied from tjmhss.in: Josefin Sans, white header with red
+   "Enquire Now" pill, navy footer with the white logo card. Every concept
+   uses this so the home page still feels like the rest of the site. */
+:root{
+  --navy:#0E1734; --navy-2:#1B2D50; --red:#EF4444; --red-2:#DC2626;
+  --ink:#1F2937; --muted:#5B6474; --line:#E7E9EE;
+  --yellow:#F5B700; --yellow-soft:#FFF6D9; --sky:#2D9CDB; --sky-soft:#E6F4FC;
+  --green:#22A06B; --green-soft:#E5F6EE; --cream:#FFFBF2;
+  --r:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Josefin Sans",sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.55}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{color:var(--navy);line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+/* concept strip (preview only) */
+.concept-bar{background:var(--navy);color:#fff;font-size:13px;letter-spacing:.02em;text-align:center;padding:7px 12px}
+.concept-bar a{color:#FFD45C;font-weight:600;margin-left:10px}
+
+/* header — same as live site */
+.site-header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 10px rgba(14,23,52,.07)}
+.site-header .bar{display:flex;align-items:center;gap:24px;height:104px;max-width:1366px;margin:0 auto;padding:0 24px 0 48px}
+.site-header .logo img{height:72px;width:auto}
+.site-header nav{display:flex;gap:22px;margin-left:auto;font-size:15px;color:#111}
+.site-header nav a{padding:6px 0;position:relative;white-space:nowrap}
+.site-header nav a.on::after,.site-header nav a:hover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);border-radius:2px}
+.btn-enquire{background:var(--red);color:#fff;font-weight:600;font-size:17px;padding:12px 46px;border-radius:999px;white-space:nowrap;transition:background .2s}
+.btn-enquire:hover{background:var(--red-2)}
+.menu-btn{display:none;margin-left:auto;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.menu-btn span{display:block;height:3px;background:var(--navy);margin:6px 8px;border-radius:2px}
+@media (max-width:1300px){
+  .site-header nav{gap:16px;font-size:14px}
+  .site-header .bar{padding:0 20px 0 28px}
+}
+@media (max-width:1180px){
+  .site-header nav{gap:16px;font-size:14px}
+  .btn-enquire{padding:10px 26px;font-size:15px}
+  .site-header .bar{padding:0 20px}
+}
+@media (max-width:1020px){
+  .site-header .bar{height:80px}
+  .site-header .logo img{height:56px}
+  .menu-btn{display:block}
+  .site-header nav{display:none;position:absolute;top:80px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:8px 24px 20px;box-shadow:0 12px 20px rgba(14,23,52,.1)}
+  .site-header nav.open{display:flex}
+  .site-header nav a{padding:12px 0;border-bottom:1px solid var(--line)}
+  .site-header .btn-enquire{display:none}
+}
+
+/* buttons used inside pages (same red pill) */
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 28px;font-weight:600;font-size:16px;transition:transform .15s ease,background .2s}
+.pill:active{transform:scale(.97)}
+.pill.red{background:var(--red);color:#fff}
+.pill.red:hover{background:var(--red-2)}
+.pill.ghost{border:2px solid var(--navy);color:var(--navy)}
+.pill.ghost:hover{background:var(--navy);color:#fff}
+.pill.white{background:#fff;color:var(--navy)}
+
+/* map + footer — same as live site */
+.map{height:340px;border:0;width:100%;display:block}
+.site-footer{background:var(--navy);color:#fff;text-align:center;padding:40px 24px 30px}
+.site-footer .card{background:#F7F9F9;border-radius:30px;max-width:448px;margin:0 auto;padding:44px 20px}
+.site-footer .card img{height:84px;margin:0 auto}
+.site-footer .links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;margin-top:30px;font-weight:600;font-size:17px}
+.site-footer .copy{color:#9AA5BC;font-size:14px;margin-top:26px}
+
+/* doodles */
+.doodle{position:absolute;pointer-events:none;z-index:0}
+@media (prefers-reduced-motion:no-preference){
+  .float{animation:float 6s ease-in-out infinite}
+  .float.d2{animation-delay:-2s}.float.d3{animation-delay:-4s}
+  @keyframes float{50%{transform:translateY(-8px) rotate(4deg)}}
+}
+
+/* keep doodles and wide grids from causing sideways scroll on phones */
+main{overflow-x:clip}
+.wrap>*{min-width:0}
+@media (max-width:960px){ .wrap [class]{min-width:0} }

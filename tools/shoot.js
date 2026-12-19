@@ -1,0 +1,20 @@
+// Full-page screenshots of each concept (desktop + mobile) from local files.
+const puppeteer = require('C:/Users/varsa/tjmhss-seo/evidence/node_modules/puppeteer-core');
+const path = require('path'); const fs = require('fs');
+const ROOT = path.resolve(__dirname, '..'); const OUT = path.join(ROOT, '_shots'); fs.mkdirSync(OUT, { recursive: true });
+const slugs = ['1-sunny-classroom', '2-campus-story', '3-playful-notebook'];
+(async () => {
+  const b = await puppeteer.launch({ executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', headless: 'new' });
+  for (const s of slugs) for (const [tag, w, h, m] of [['desk', 1366, 800, false], ['mob', 390, 844, true]]) {
+    const p = await b.newPage(); await p.setViewport({ width: w, height: h, isMobile: m, deviceScaleFactor: 1 });
+    await p.goto('file:///' + path.join(ROOT, s, 'index.html').replace(/\\/g, '/'), { waitUntil: 'networkidle0', timeout: 90000 });
+    await p.evaluate(() => document.querySelectorAll('[loading=lazy]').forEach(i => i.loading = 'eager'));
+    await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } scrollTo(0, 0); });
+    await p.addStyleTag({ content: '.float{animation:none!important}.site-header{position:relative!important}' });
+    await new Promise(r => setTimeout(r, 1200));
+    await p.screenshot({ path: path.join(OUT, `${s}-${tag}.png`), fullPage: true });
+    const hh = await p.evaluate(() => document.body.scrollHeight); console.log(s, tag, hh);
+    await p.close();
+  }
+  await b.close();
+})();
