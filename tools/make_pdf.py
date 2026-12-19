@@ -128,14 +128,44 @@ def mobile_page(slug, n, name):
     return out
 
 
+def option_cover(slug, n, name, blurb):
+    pg = Image.new("RGB", (W, H), "white")
+    d = ImageDraw.Draw(pg)
+    d.rectangle((0, 0, W, 520), fill=NAVY)
+    logo = Image.open(ROOT / "assets/site/logo.png").convert("RGBA")
+    logo.thumbnail((360, 150))
+    card = Image.new("RGB", (logo.width + 60, logo.height + 40), "white")
+    card.paste(logo, (30, 20), logo)
+    pg.paste(card, ((W - card.width) // 2, 70))
+    for text, f, y, col in [("NEW HOME PAGE · " + n.upper(), font(26, True), 290, (255, 212, 92)),
+                            (name, font(64, True), 330, (255, 255, 255))]:
+        d.text(((W - d.textlength(text, font=f)) // 2, y), text, font=f, fill=col)
+    for i, line in enumerate(wrap(d, blurb, font(26), 900)):
+        d.text(((W - d.textlength(line, font=font(26))) // 2, 425 + i * 36), line, font=font(26), fill=(201, 209, 227))
+    shot = Image.open(SHOTS / f"{slug}-desk.png").convert("RGB").crop((0, 34, 1366, 1400))
+    shot.thumbnail((W - 160, 1000))
+    x = (W - shot.width) // 2
+    pg.paste(shot, (x, 580))
+    d.rectangle((x, 580, x + shot.width, 580 + shot.height), outline=(231, 233, 238), width=2)
+    d.text((80, H - 95), "View it live: " + URL + slug + "/", font=font(22, True), fill=NAVY)
+    d.text((80, H - 60), "Thiru Janarthana Matriculation Higher Secondary School · tjmhss.in · Prepared by MI Media Labs. Preview only.",
+           font=font(18), fill=MUTED)
+    return pg
+
+
+def save(pages, out):
+    pages[0].save(out, save_all=True, append_images=pages[1:], resolution=150, quality=82)
+    print(out.name, len(pages), "pages", out.stat().st_size // 1024, "KB")
+
+
 def main():
     pages = [cover()]
-    for slug, n, name, _ in OPTS:
-        pages += desktop_pages(slug, n, name)
-        pages += mobile_page(slug, n, name)
-    out = ROOT / "TJMHSS-home-page-options.pdf"
-    pages[0].save(out, save_all=True, append_images=pages[1:], resolution=150, quality=82)
-    print(out, len(pages), "pages", out.stat().st_size // 1024, "KB")
+    for i, (slug, n, name, blurb) in enumerate(OPTS, 1):
+        body = desktop_pages(slug, n, name) + mobile_page(slug, n, name)
+        pages += body
+        save([option_cover(slug, n, name, blurb)] + body,
+             ROOT / f"TJMHSS-home-option-{i}-{name.replace(' ', '-')}.pdf")
+    save(pages, ROOT / "TJMHSS-home-page-options.pdf")
 
 
 if __name__ == "__main__":

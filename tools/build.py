@@ -37,6 +37,8 @@ def page(slug, label, body, extra_head):
     nav = "".join(
         f'<a href="{SITE}{h}"{" class=\"on\"" if t == "Home" else ""}>{t}</a>' for t, h in NAV
     )
+    i = [c[0] for c in CONCEPTS].index(slug) + 1
+    pdf = f"TJMHSS-home-option-{i}-" + label.split(" · ")[1].replace(" ", "-") + ".pdf"
     foot = "".join(f'<a href="{SITE}{h}">{t}</a>' for t, h in FOOT)
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -52,7 +54,7 @@ def page(slug, label, body, extra_head):
 {extra_head}
 </head>
 <body>
-<div class="concept-bar">Home page concept for TJMHSS: {label} (preview only, not the live site) <a href="../">All 3 options</a> {others}</div>
+<div class="concept-bar">Home page concept for TJMHSS: {label} (preview only, not the live site) <a href="../">All 3 options</a> {others} <a href="../{pdf}" download>Download this PDF</a></div>
 <header class="site-header">
   <div class="bar">
     <a class="logo" href="{SITE}/"><img src="../assets/site/logo.png" alt="TJMHSS and VLBJ Trust logo" width="172" height="72"></a>
