@@ -2,7 +2,7 @@
 const puppeteer = require('C:/Users/varsa/tjmhss-seo/evidence/node_modules/puppeteer-core');
 const path = require('path'); const fs = require('fs');
 const ROOT = path.resolve(__dirname, '..'); const OUT = path.join(ROOT, '_shots'); fs.mkdirSync(OUT, { recursive: true });
-const slugs = ['1-sunny-classroom', '2-campus-story', '3-playful-notebook'];
+const slugs = process.env.ONLY ? process.env.ONLY.split(',') : ['1-sunny-classroom', '2-campus-story', '3-playful-notebook', '4-bright-and-bold', '5-clean-and-colourful'];
 (async () => {
   const b = await puppeteer.launch({ executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', headless: 'new' });
   for (const s of slugs) for (const [tag, w, h, m] of [['desk', 1366, 800, false], ['mob', 390, 844, true]]) {
@@ -15,7 +15,7 @@ const slugs = ['1-sunny-classroom', '2-campus-story', '3-playful-notebook'];
     await p.addStyleTag({ content: '.float{animation:none!important}.site-header{position:relative!important}' });
     await new Promise(r => setTimeout(r, process.env.BASE ? 4000 : 1200));
     await p.screenshot({ path: path.join(OUT, `${s}-${tag}.png`), fullPage: true });
-    const hh = await p.evaluate(() => document.body.scrollHeight); console.log(s, tag, hh);
+    const hh = await p.evaluate(() => document.body.scrollHeight); console.log(s, tag, hh, 'sideways', await p.evaluate(() => document.documentElement.scrollWidth - innerWidth), 'broken', await p.evaluate(() => [...document.images].filter(i => !i.naturalWidth).map(i => i.src)));
     await p.close();
   }
   await b.close();

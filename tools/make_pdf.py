@@ -19,6 +19,13 @@ OPTS = [
     ("3-playful-notebook", "Option 3", "Playful Notebook",
      "Most colourful: notebook paper, taped photo prints, hand-written notes, stage tabs, chalkboard Chairman's note."),
 ]
+# Second round (22 Dec 2026), after the school's feedback and reference sites
+NEW = [
+    ("4-bright-and-bold", "Option 4", "Bright and Bold",
+     "Strong school colours: smiling students cut out on a big yellow and red banner, one bold colour for each stage."),
+    ("5-clean-and-colourful", "Option 5", "Clean and Colourful",
+     "White and airy: round photos on soft colour shapes, a colourful activities grid and a gentle, friendly feel."),
+]
 
 
 def font(size, bold=False):
@@ -50,7 +57,7 @@ def header(draw, left, right):
     draw.text((W - 40 - tw, 25), right, font=font(20), fill=(201, 209, 227))
 
 
-def cover():
+def cover(opts, title):
     pg = Image.new("RGB", (W, H), "white")
     d = ImageDraw.Draw(pg)
     d.rectangle((0, 0, W, 560), fill=NAVY)
@@ -59,14 +66,14 @@ def cover():
     card = Image.new("RGB", (logo.width + 60, logo.height + 40), "white")
     card.paste(logo, (30, 20), logo)
     pg.paste(card, ((W - card.width) // 2, 80))
-    t = "New home page: 3 design options"
+    t = title
     d.text(((W - d.textlength(t, font=font(56, True))) // 2, 300), t, font=font(56, True), fill="white")
     for i, line in enumerate(wrap(d, "Thiru Janarthana Matriculation Higher Secondary School, tjmhss.in. "
                                      "Only the home page changes; the menu, footer, fonts and colours stay the same as the rest of the site.",
                                   font(26), 960)):
         d.text(((W - d.textlength(line, font=font(26))) // 2, 390 + i * 38), line, font=font(26), fill=(201, 209, 227))
     y = 620
-    for i, (slug, n, name, blurb) in enumerate(OPTS):
+    for i, (slug, n, name, blurb) in enumerate(opts):
         th = Image.open(SHOTS / f"{slug}-desk.png").convert("RGB").crop((0, 34, 1366, 934))
         th.thumbnail((420, 300))
         pg.paste(th, (60, y))
@@ -159,13 +166,18 @@ def save(pages, out):
 
 
 def main():
-    pages = [cover()]
-    for i, (slug, n, name, blurb) in enumerate(OPTS, 1):
+    """python tools/make_pdf.py        -> the two new options
+       python tools/make_pdf.py old    -> the first three"""
+    import sys
+    old = "old" in sys.argv
+    opts, first = (OPTS, 1) if old else (NEW, 4)
+    pages = [cover(opts, f"New home page: {len(opts)} {'' if old else 'new '}design options")]
+    for i, (slug, n, name, blurb) in enumerate(opts, first):
         body = desktop_pages(slug, n, name) + mobile_page(slug, n, name)
         pages += body
         save([option_cover(slug, n, name, blurb)] + body,
              ROOT / f"TJMHSS-home-option-{i}-{name.replace(' ', '-')}.pdf")
-    save(pages, ROOT / "TJMHSS-home-page-options.pdf")
+    save(pages, ROOT / ("TJMHSS-home-page-options.pdf" if old else "TJMHSS-new-home-page-options.pdf"))
 
 
 if __name__ == "__main__":

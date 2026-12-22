@@ -15,6 +15,8 @@ CONCEPTS = [
     ("1-sunny-classroom", "Option 1 · Sunny Classroom"),
     ("2-campus-story", "Option 2 · Campus Story"),
     ("3-playful-notebook", "Option 3 · Playful Notebook"),
+    ("4-bright-and-bold", "Option 4 · Bright and Bold"),
+    ("5-clean-and-colourful", "Option 5 · Clean and Colourful"),
 ]
 
 NAV = [
@@ -32,7 +34,7 @@ FOOT = [
 
 def page(slug, label, body, extra_head):
     others = " ".join(
-        f'<a href="../{s}/">{l.split(" · ")[1]}</a>' for s, l in CONCEPTS if s != slug
+        f'<a href="../{s}/">{l.split(" · ")[1]}</a>' for s, l in CONCEPTS if s != slug and (s[0] in "45") == (slug[0] in "45")
     )
     nav = "".join(
         f'<a href="{SITE}{h}"{" class=\"on\"" if t == "Home" else ""}>{t}</a>' for t, h in NAV
@@ -54,7 +56,7 @@ def page(slug, label, body, extra_head):
 {extra_head}
 </head>
 <body>
-<div class="concept-bar">Home page concept for TJMHSS: {label} (preview only, not the live site) <a href="../">All 3 options</a> {others} <a href="../{pdf}" download>Download this PDF</a></div>
+<div class="concept-bar">Home page concept for TJMHSS: {label} (preview only, not the live site) <a href="../">All options</a> {others} <a href="../{pdf}" download>Download this PDF</a></div>
 <header class="site-header">
   <div class="bar">
     <a class="logo" href="{SITE}/"><img src="../assets/site/logo.png" alt="TJMHSS and VLBJ Trust logo" width="172" height="72"></a>
