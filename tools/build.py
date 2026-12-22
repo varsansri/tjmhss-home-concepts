@@ -6,6 +6,8 @@ tjmhss.in (same header, nav, map and footer), so the concepts stay in step.
 
 Run: python tools/build.py
 """
+import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -17,6 +19,12 @@ CONCEPTS = [
     ("3-playful-notebook", "Option 3 · Playful Notebook"),
     ("4-bright-and-bold", "Option 4 · Bright and Bold"),
     ("5-clean-and-colourful", "Option 5 · Clean and Colourful"),
+    # one design per reference site the school sent (22 Dec 2026)
+    ("6-grand-campus", "Option 6 · Grand Campus"),            # ssvm.school
+    ("7-warm-arches", "Option 7 · Warm Arches"),              # ruhearlyyears.com
+    ("8-school-stories", "Option 8 · School Stories"),        # manchestercbse.com
+    ("9-happy-circles", "Option 9 · Happy Circles"),          # peepalprodigy.in
+    ("10-blue-and-gold", "Option 10 · Blue and Gold"),        # agmglobalschool.com
 ]
 
 NAV = [
@@ -32,9 +40,23 @@ FOOT = [
 ]
 
 
+def group(slug):  # designs shown together: first three, second round, one per reference
+    n = int(slug.split("-")[0])
+    return 1 if n < 4 else 2 if n < 6 else 3
+
+
+ICONS = json.loads((ROOT / "assets/icons.json").read_text())
+
+
+def icons(html):  # {{icon:name}} -> inline line icon (lucide, ISC licence)
+    return re.sub(r"\{\{icon:([a-z0-9-]+)\}\}", lambda m: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" '
+                  'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+                  + ICONS[m[1]] + "</svg>", html)
+
+
 def page(slug, label, body, extra_head):
     others = " ".join(
-        f'<a href="../{s}/">{l.split(" · ")[1]}</a>' for s, l in CONCEPTS if s != slug and (s[0] in "45") == (slug[0] in "45")
+        f'<a href="../{s}/">{l.split(" · ")[1]}</a>' for s, l in CONCEPTS if s != slug and group(s) == group(slug)
     )
     nav = "".join(
         f'<a href="{SITE}{h}"{" class=\"on\"" if t == "Home" else ""}>{t}</a>' for t, h in NAV
@@ -86,7 +108,7 @@ def main():
         head, _, body = src.partition("<!--BODY-->")
         out = ROOT / slug / "index.html"
         out.parent.mkdir(exist_ok=True)
-        out.write_text(page(slug, label, body.strip(), head.strip()), encoding="utf-8")
+        out.write_text(page(slug, label, icons(body.strip()), head.strip()), encoding="utf-8")
         print("built", out.relative_to(ROOT))
 
 

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Option 8 · School Stories | TJMHSS home page concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300..700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/site.css">
+<style>
+/* Inspired by manchestercbse.com: full-screen photo stories, big calm type, thin lines, framed wall, sliding spaces */
+:root{--paper:#FBFAF5;--eo:cubic-bezier(.23,1,.32,1)}
+main{background:var(--paper)}
+.hero{position:relative;height:min(780px,calc(100vh - 104px));min-height:640px;overflow:hidden;color:#fff;background:var(--navy)}
+.hero .s{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}.hero .s.on{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,16,38,.92) 0,rgba(10,16,38,.5) 45%,rgba(10,16,38,.1) 80%)}
+.hero .wrap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-bottom:26px}
+.hero .t{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:44px}
+.hero h1{color:#fff;font-size:clamp(18px,1.55vw,21px);font-weight:600;line-height:1.35}
+.hero .big{font-size:clamp(56px,8.2vw,118px);line-height:.93;font-weight:600;letter-spacing:-.035em;margin-top:18px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;flex:none}.pill.line{border:2px solid #fff;color:#fff}
+.chap{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.chap button{font:600 17px "Josefin Sans",sans-serif;color:#fff;background:none;border:0;border-top:5px solid rgba(255,255,255,.35);text-align:left;padding:14px 0 6px;cursor:pointer;transition:border-color .3s ease}
+.chap button[aria-pressed=true]{border-color:var(--c)}
+
+.wel{display:grid;grid-template-columns:1fr 1fr;min-height:560px}
+.wel .pic{background:var(--yellow);display:flex;align-items:end;justify-content:center;overflow:hidden}
+.wel .pic img{width:min(620px,96%)}
+.wel .tx{padding:90px clamp(24px,6vw,100px);align-self:center}
+.wel h2{font-size:clamp(20px,1.8vw,24px);color:var(--red-2)}
+.wel blockquote{margin:22px 0 0;font-size:clamp(24px,2.35vw,34px);line-height:1.38;color:var(--navy)}
+.wel .nm{margin-top:28px;font-weight:700;font-size:19px;color:var(--navy)}.wel .rl{color:var(--muted)}
+
+.arc{padding:110px 0}
+.arc .hd{max-width:760px;margin-bottom:60px}.arc h2,.wall h2,.jr h2,.sp h2{font-size:clamp(38px,5vw,68px);font-weight:600;letter-spacing:-.025em;line-height:1.02}
+.st{display:grid;grid-template-columns:1.25fr 1fr;gap:64px;align-items:center;border-top:2px solid #D9D8CF;padding:38px 0}
+.st .im{height:350px;overflow:hidden;border-radius:6px}.st img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--eo)}
+.st h3{font-size:clamp(30px,3.2vw,44px);font-weight:600}.st h3::before{content:"";display:block;width:64px;height:10px;background:var(--c);margin-bottom:22px}
+.st p{font-size:18px;color:var(--muted);margin:14px 0 24px}.st a{font-weight:700;color:var(--navy);border-bottom:2px solid var(--c);padding-bottom:3px}
+@media (hover:hover) and (pointer:fine){.st:hover img{transform:scale(1.03)}}
+
+.wall{background:#1479B8;padding:100px 0 110px}
+.wall .hd{display:flex;justify-content:space-between;gap:40px;align-items:end;flex-wrap:wrap;color:#fff;margin-bottom:54px}.wall h2{color:#fff}.wall .hd p{font-size:19px;max-width:360px}
+.fr{display:grid;grid-template-columns:1fr 1fr 1.75fr;gap:34px;align-items:end}
+.fr figure{margin:0}.fr .f{background:#fff;padding:18px;border:12px solid var(--c);box-shadow:0 22px 34px rgba(8,38,66,.3)}
+.fr .f img{width:100%;height:330px;object-fit:cover;object-position:50% 8%}
+.fr figcaption{color:#fff;margin-top:22px;font-size:18px}.fr figcaption b{display:block;font-size:34px;line-height:1.1}
+
+.sp{padding:110px 0 100px}.sp h2{margin-bottom:44px}
+.pan{display:flex;gap:10px;height:520px}
+.pan button{flex:1;min-width:0;position:relative;border:0;padding:0;overflow:hidden;cursor:pointer;border-radius:6px;background:var(--navy);transition:flex .5s var(--eo);font-family:inherit;text-align:left}
+.pan button[aria-pressed=true]{flex:5}
+.pan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pan span{position:absolute;left:0;bottom:0;background:var(--c);color:var(--t,#fff);font-weight:700;font-size:20px;padding:15px 20px 11px;white-space:nowrap}
+.pan button[aria-pressed=false] span{writing-mode:vertical-rl;transform:rotate(180deg);padding:20px 11px 20px 15px}
+
+.jr{padding:0 0 110px}.jr .wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:64px}
+.jr h2{grid-column:1/-1}
+.jr .lead img{width:100%;height:400px;object-fit:cover;border-radius:6px}.jr h3{font-size:30px;margin:22px 0 8px;font-weight:600}.jr p{color:var(--muted);font-size:17px}
+.jr .li a{display:block;border-top:2px solid var(--navy);padding:22px 0 26px}.jr .li h3{margin:0 0 8px;font-size:26px}
+.go{background:var(--red);color:#fff}.go .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;padding-top:76px;padding-bottom:70px}
+.go h2{color:#fff;font-size:clamp(36px,4.6vw,62px);font-weight:600;letter-spacing:-.025em;max-width:720px}
+@media (max-width:960px){
+  .hero{height:680px}.hero .t{flex-direction:column;align-items:start;gap:24px;margin-bottom:30px}.chap{gap:8px;position:relative;padding-bottom:28px}.chap button{padding:14px 0}.chap button span{display:none}.chap button[aria-pressed=true] span{display:block;position:absolute;left:0;bottom:0}
+  .wel,.st,.fr,.jr .wrap{grid-template-columns:1fr}.wel .pic{min-height:0;padding-top:30px}.wel .tx{padding:56px 24px}
+  .arc,.wall,.sp{padding:66px 0}.arc .hd{margin-bottom:34px}.st{gap:26px;padding:26px 0 40px}.st .im{height:240px}
+  .pan{flex-direction:column;height:640px}.pan button[aria-pressed=false] span{writing-mode:initial;transform:none;padding:12px 16px 8px}.jr{padding-bottom:70px}.jr .wrap{gap:34px}.jr .lead img{height:240px}
+  .fr .f img{height:320px}.fr figure:last-child .f img{height:230px}
+}
+</style>
+</head>
+<body>
+<div class="concept-bar">Home page concept for TJMHSS: Option 8 · School Stories (preview only, not the live site) <a href="../">All options</a> <a href="../6-grand-campus/">Grand Campus</a> <a href="../7-warm-arches/">Warm Arches</a> <a href="../9-happy-circles/">Happy Circles</a> <a href="../10-blue-and-gold/">Blue and Gold</a> <a href="../TJMHSS-home-option-8-School-Stories.pdf" download>Download this PDF</a></div>
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="https://tjmhss.in/"><img src="../assets/site/logo.png" alt="TJMHSS and VLBJ Trust logo" width="172" height="72"></a>
+    <nav id="nav"><a href="https://tjmhss.in/" class="on">Home</a><a href="https://tjmhss.in/aboutus">About Us</a><a href="https://tjmhss.in/admission">Admission</a><a href="https://tjmhss.in/programs">Student Life@TJ</a><a href="https://tjmhss.in/academics">Beyond Academics</a><a href="https://tjmhss.in/staffdirectory">Staff Directory</a><a href="https://tjmhss.in/gallery">Gallery</a><a href="https://tjmhss.in/alumni">Alumni</a><a href="https://tjmhss.in/career">Career</a><a href="https://tjmhss.in/contact">Contact</a></nav>
+    <a class="btn-enquire" href="https://tjmhss.in/contact">Enquire Now</a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <img class="s on" src="../assets/photos/p158.jpg" alt="Kindergarten children giving a thumbs up">
+  <img class="s" src="../assets/photos/p117.jpg" style="object-position:50% 40%" alt="Young students raising their hands in class">
+  <img class="s" src="../assets/photos/p388.jpg" alt="Students using microscopes">
+  <img class="s" src="../assets/photos/p322.jpg" alt="Students at morning assembly">
+  <img class="s" src="../assets/photos/p183.jpg" alt="The school building framed by trees">
+  <div class="wrap">
+    <div class="t"><div><h1>Thiru Janarthana Matriculation Higher Secondary School</h1><div class="big">Excellence,<br>always!</div></div><div class="ctas"><a class="pill red" href="https://tjmhss.in/admission">Admission</a><a class="pill line" href="https://tjmhss.in/aboutus">About Us</a></div></div>
+    <div class="chap"><button aria-pressed="true" style="--c:var(--yellow)"><span>Happy first days</span></button><button aria-pressed="false" style="--c:var(--red)"><span>Eager to learn</span></button><button aria-pressed="false" style="--c:var(--sky)"><span>Hands-on science</span></button><button aria-pressed="false" style="--c:#4CC38A"><span>Strong values</span></button><button aria-pressed="false" style="--c:var(--yellow)"><span>Our green campus</span></button></div>
+  </div>
+</section>
+
+<section class="wel"><div class="pic"><img src="../assets/site/chairman.png" alt="Mr. N. Suryakumar"></div><div class="tx"><h2>From the Chairman’s Desk</h2><blockquote>“At VLBJ Trust, we believe education is the foundation for shaping confident minds and responsible citizens.”</blockquote><div class="nm">Mr. N. Suryakumar</div><div class="rl">Chairman, VLBJ Trust</div></div></section>
+
+<section class="arc"><div class="wrap"><div class="hd"><h2>Start your child’s journey with us</h2></div>
+  <div class="st" style="--c:var(--yellow)"><div class="im"><img src="../assets/photos/p166.jpg" alt="A teacher telling a story with a toy to Kindergarten children"></div><div><h3>Kindergarten</h3><p>A joyful and caring environment where young learners discover, explore, and grow through activity-based learning.</p><a href="https://tjmhss.in/programs">Read More</a></div></div>
+  <div class="st" style="--c:var(--red)"><div class="im"><img src="../assets/photos/p365.jpg" alt="Primary students laughing and clapping"></div><div><h3>Primary School</h3><p>Basic literacy, numeracy, and social skills, with chess, yoga, art and craft, silambam, karate and communicative English.</p><a href="https://tjmhss.in/programs">Read More</a></div></div>
+  <div class="st" style="--c:var(--sky)"><div class="im"><img src="../assets/photos/p379.jpg" alt="Higher secondary students in the chemistry lab"></div><div><h3>Higher Secondary</h3><p>Prepares students for board exams and higher studies, with subject knowledge, analytical skills and practical lab work.</p><a href="https://tjmhss.in/programs">Read More</a></div></div>
+</div></section>
+
+<section class="wall"><div class="wrap"><div class="hd"><h2>Our wall of pride</h2><p>Congratulations to our board exam toppers of 2025-2026 and our prize winners.</p></div>
+  <div class="fr">
+    <figure><div class="f" style="--c:var(--yellow)"><img src="../assets/site/topper-xii.jpg" alt="S. Hasitha"></div><figcaption><b>566/600</b>S. Hasitha, XII Std</figcaption></figure>
+    <figure><div class="f" style="--c:var(--red)"><img src="../assets/site/topper-x.jpg" alt="Binil Nissi-E"></div><figcaption><b>464/500</b>Binil Nissi-E, X Std</figcaption></figure>
+    <figure><div class="f" style="--c:var(--navy)"><img src="../assets/photos/p218.jpg" style="object-position:50% 20%" alt="Five students with medals and certificates"></div><figcaption><b>Medals &amp; certificates</b>Our prize-winning students</figcaption></figure>
+  </div></div></section>
+
+<section class="sp"><div class="wrap"><h2>Beyond the classroom</h2><div class="pan">
+  <button aria-pressed="true" style="--c:var(--red)"><img src="../assets/photos/p237.jpg" style="object-position:50% 25%" alt="Karate winners with trophies"><span>Karate</span></button>
+  <button aria-pressed="false" style="--c:var(--yellow);--t:var(--navy)"><img src="../assets/site/act-chess.jpg" alt="Chess"><span>Chess</span></button>
+  <button aria-pressed="false" style="--c:#17825A"><img src="../assets/site/act-yoga.jpg" alt="Yoga"><span>Yoga</span></button>
+  <button aria-pressed="false" style="--c:#1479B8"><img src="../assets/site/act-silambam.jpg" alt="Silambam"><span>Silambam</span></button>
+  <button aria-pressed="false" style="--c:var(--navy)"><img src="../assets/site/act-art.jpg" alt="Art and craft"><span>Art &amp; Craft</span></button>
+</div></div></section>
+
+<section class="jr"><div class="wrap"><h2>News &amp; Events</h2>
+  <a class="lead" href="https://tjmhss.in/gallery"><img src="../assets/site/news-pongal.jpg" alt="Pongal Celebration"><h3>Pongal Celebration</h3><p>Students celebrate Pongal together in traditional dress, with songs, dance and festivity on campus.</p></a>
+  <div class="li"><a href="https://tjmhss.in/gallery"><h3>Sports Day</h3><p>A day of energy, teamwork, and fun where students show their sports talents and enjoy healthy competition.</p></a><a href="https://tjmhss.in/gallery"><h3>Annual Day</h3><p>An occasion of celebration, felicitation, feast, and festivity.</p></a><a class="pill ghost" style="display:inline-flex;border:2px solid var(--navy);padding:12px 28px" href="https://tjmhss.in/gallery">All events</a></div>
+</div></section>
+<section class="go"><div class="wrap"><h2>Come and see our school</h2><a class="pill white" href="https://tjmhss.in/contact">Enquire Now</a></div></section>
+<script>
+(()=>{const b=[...document.querySelectorAll('.chap button')],s=[...document.querySelectorAll('.hero .s')];let i=0,t;
+const go=n=>{i=n;b.forEach((x,k)=>x.setAttribute('aria-pressed',k===n));s.forEach((x,k)=>x.classList.toggle('on',k===n))};
+const run=()=>{clearInterval(t);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)t=setInterval(()=>go((i+1)%b.length),5500)};
+b.forEach((x,k)=>x.onclick=()=>{go(k);clearInterval(t)});run();
+const p=[...document.querySelectorAll('.pan button')];p.forEach(x=>x.onclick=()=>p.forEach(y=>y.setAttribute('aria-pressed',y===x)))})();
+</script>
+</main>
+<iframe class="map" title="TJMHSS on Google Maps" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3916.982552945606!2d77.1918132544043!3d10.964689253561488!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba8534d2a110443%3A0x405bbf9c7d1ba521!2sThiru%20Janarthana%20Matriculation%20Higher%20Secondary%20School!5e0!3m2!1sen!2sin!4v1775287287404!5m2!1sen!2sin"></iframe>
+<footer class="site-footer">
+  <div class="card"><img src="../assets/site/logo.png" alt="TJMHSS and VLBJ Trust"></div>
+  <div class="links"><a href="https://tjmhss.in/">Home</a><a href="https://tjmhss.in/aboutus">About Us</a><a href="https://tjmhss.in/programs">Student Life@TJ</a><a href="https://tjmhss.in/academics">Beyond Academics</a><a href="https://tjmhss.in/gallery">Gallery</a><a href="https://tjmhss.in/contact">Contact</a><a href="https://tjmhss.in/guide/Home">Parent Guides</a></div>
+  <div class="copy">&copy; 2026 TJMHSS. All Rights Reserved. Powered by MI Media Labs</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Option 6 · Grand Campus | TJMHSS home page concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300..700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/site.css">
+<style>
+/* Inspired by ssvm.school: campus first, offset frames, neat cards, numbers band, questions, sorted gallery */
+:root{--blue:#1479B8;--deep:#0F4C81}
+.hero{position:relative;color:#fff;min-height:660px;display:flex;align-items:center;overflow:hidden;background:var(--deep)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,40,74,.92) 0,rgba(9,40,74,.74) 34%,rgba(9,40,74,0) 66%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero h1{color:#fff;font-size:clamp(19px,1.6vw,22px);font-weight:600;max-width:420px;line-height:1.35}
+.hero .big{font-size:clamp(52px,6.6vw,94px);line-height:.98;font-weight:700;letter-spacing:-.03em;margin:20px 0 22px;max-width:640px}
+.hero p{font-size:20px;max-width:440px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.pill.sun{background:var(--yellow);color:var(--navy)}
+.stripe{height:14px;background:linear-gradient(90deg,var(--yellow) 0 25%,var(--red) 0 50%,var(--sky) 0 75%,var(--green) 0)}
+
+.about{padding:110px 0 100px}
+.about .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:90px;align-items:center}
+.about h2,.sch h2,.gal h2,.faq h2{font-size:clamp(34px,3.7vw,50px)}
+.about blockquote{margin:22px 0 0;font-size:20px;line-height:1.6;color:#3b4557}
+.sig{display:flex;gap:16px;align-items:center;margin-top:28px}
+.sig img{width:78px;height:78px;border-radius:50%;object-fit:cover;object-position:46% 10%;background:var(--sky-soft)}
+.sig b{display:block;color:var(--navy);font-size:19px}.sig span{color:var(--muted)}
+.frame{position:relative;margin:0 34px 34px 0}
+.frame::before{content:"";position:absolute;inset:34px -34px -34px 34px;border:16px solid var(--yellow)}
+.frame img{position:relative;width:100%;height:430px;object-fit:cover}
+
+.sch{background:var(--sky-soft);padding:96px 0}
+.sch .hd{max-width:620px;margin-bottom:44px}.sch .hd p{color:var(--muted);font-size:18px;margin-top:12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card3{background:#fff;display:flex;flex-direction:column;border-bottom:10px solid var(--c)}
+.card3 img{width:100%;height:270px;object-fit:cover}
+.card3 div{padding:28px 28px 30px;display:flex;flex-direction:column;flex:1}
+.card3 h3{font-size:27px}.card3 p{color:var(--muted);margin:12px 0 22px;flex:1;font-size:17px}
+.card3 a{font-weight:700;color:var(--deep);border-bottom:2px solid var(--c);align-self:start;padding-bottom:3px}
+
+.nums{background:var(--deep);color:#fff;padding:84px 0}
+.nums .wrap{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:48px;align-items:center}
+.nums h2{color:#fff;font-size:clamp(32px,3.4vw,46px)}.nums p{font-size:18px;color:#D3E5F5;margin-top:14px}
+.nt{display:grid;grid-template-columns:128px 1fr;gap:22px;align-items:center}
+.nt img{width:128px;height:160px;object-fit:cover;object-position:50% 10%;border:6px solid var(--c)}
+.nt .n{font-size:62px;font-weight:700;line-height:1;color:var(--yellow)}.nt small{font-size:22px;color:#D3E5F5}
+.nt b{display:block;font-size:20px;margin-top:8px}.nt span{color:#D3E5F5}
+
+.gal{padding:96px 0}
+.gal .hd{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:34px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{font:600 16px "Josefin Sans",sans-serif;border:0;background:var(--sky-soft);color:var(--navy);padding:13px 22px 11px;cursor:pointer;transition:background .2s ease,transform .15s ease}
+.tabs button:active{transform:scale(.97)}.tabs button[aria-pressed=true]{background:var(--deep);color:#fff}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.g figure{margin:0;position:relative;height:250px;overflow:hidden}.g figure[hidden]{display:none}
+.g img{width:100%;height:100%;object-fit:cover}
+.g figcaption{position:absolute;left:0;bottom:0;background:var(--c);color:var(--t,#fff);font-weight:700;padding:11px 18px 8px}
+
+.faq{background:var(--yellow-soft);padding:96px 0}
+.faq .wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:70px;align-items:start}
+.faq .side p{font-size:18px;margin:14px 0 26px;color:#4b4a3a}
+.faq details{background:#fff;margin-bottom:12px;border-left:8px solid var(--c)}
+.faq summary{list-style:none;cursor:pointer;padding:23px 26px 19px;font-size:20px;font-weight:700;color:var(--navy);display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{flex:none;transition:transform .2s ease}.faq details[open] summary svg{transform:rotate(45deg)}
+.faq details p{padding:0 26px 24px;color:var(--muted);font-size:17px}
+@media (max-width:960px){
+  .hero{min-height:640px;align-items:end;padding-bottom:44px}.hero::after{background:linear-gradient(0deg,rgba(9,40,74,.96) 42%,rgba(9,40,74,0) 78%)}.hero>img{height:62%;object-position:50% 60%}
+  .about .wrap,.cards,.nums .wrap,.faq .wrap{grid-template-columns:1fr}
+  .about,.sch,.gal,.faq{padding:64px 0}.about .wrap{gap:44px}.frame{margin:0 20px 20px 0}.frame::before{inset:20px -20px -20px 20px;border-width:12px}.frame img{height:280px}
+  .g{grid-template-columns:1fr 1fr;gap:10px}.g figure{height:170px}.faq .wrap{gap:34px}.nums{padding:60px 0}
+}
+</style>
+</head>
+<body>
+<div class="concept-bar">Home page concept for TJMHSS: Option 6 · Grand Campus (preview only, not the live site) <a href="../">All options</a> <a href="../7-warm-arches/">Warm Arches</a> <a href="../8-school-stories/">School Stories</a> <a href="../9-happy-circles/">Happy Circles</a> <a href="../10-blue-and-gold/">Blue and Gold</a> <a href="../TJMHSS-home-option-6-Grand-Campus.pdf" download>Download this PDF</a></div>
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="https://tjmhss.in/"><img src="../assets/site/logo.png" alt="TJMHSS and VLBJ Trust logo" width="172" height="72"></a>
+    <nav id="nav"><a href="https://tjmhss.in/" class="on">Home</a><a href="https://tjmhss.in/aboutus">About Us</a><a href="https://tjmhss.in/admission">Admission</a><a href="https://tjmhss.in/programs">Student Life@TJ</a><a href="https://tjmhss.in/academics">Beyond Academics</a><a href="https://tjmhss.in/staffdirectory">Staff Directory</a><a href="https://tjmhss.in/gallery">Gallery</a><a href="https://tjmhss.in/alumni">Alumni</a><a href="https://tjmhss.in/career">Career</a><a href="https://tjmhss.in/contact">Contact</a></nav>
+    <a class="btn-enquire" href="https://tjmhss.in/contact">Enquire Now</a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main>
+<section class="hero"><img src="../assets/photos/p183.jpg" alt="The TJMHSS school building framed by trees"><div class="wrap">
+  <h1>Thiru Janarthana Matriculation Higher Secondary School</h1>
+  <div class="big">Excellence, always!</div>
+  <p>A green campus in Karadivavi, from Kindergarten to Higher Secondary.</p>
+  <div class="ctas"><a class="pill sun" href="https://tjmhss.in/admission">Admission</a><a class="pill white" href="https://tjmhss.in/contact">Contact us</a></div>
+</div></section>
+<div class="stripe"></div>
+
+<section class="about"><div class="wrap">
+  <div><h2>From the Chairman’s Desk</h2>
+    <blockquote>At VLBJ Trust, we believe education is the foundation for shaping confident minds and responsible citizens. Our mission is to provide a nurturing environment that inspires academic excellence, strong values, and lifelong learning.</blockquote>
+    <div class="sig"><img src="../assets/site/chairman.png" alt=""><div><b>Mr. N. Suryakumar</b><span>Chairman, VLBJ Trust</span></div></div></div>
+  <div class="frame"><img src="../assets/photos/p322.jpg" alt="Students taking the pledge at morning assembly"></div>
+</div></section>
+
+<section class="sch"><div class="wrap">
+  <div class="hd"><h2>Start your child’s journey with us</h2><p>From the first day of Kindergarten to Class 12.</p></div>
+  <div class="cards">
+    <div class="card3" style="--c:var(--yellow)"><img src="../assets/photos/p175.jpg" alt="Kindergarten children with their teacher"><div><h3>Kindergarten</h3><p>A joyful and caring environment where young learners discover, explore, and grow through activity-based learning.</p><a href="https://tjmhss.in/programs">Read More</a></div></div>
+    <div class="card3" style="--c:var(--red)"><img src="../assets/photos/p117.jpg" alt="Primary students raising their hands"><div><h3>Primary School</h3><p>Basic literacy, numeracy, and social skills, with chess, yoga, art and craft, silambam, karate and communicative English.</p><a href="https://tjmhss.in/programs">Read More</a></div></div>
+    <div class="card3" style="--c:var(--green)"><img src="../assets/photos/p388.jpg" alt="Higher secondary students using microscopes"><div><h3>Higher Secondary</h3><p>Prepares students for board exams and higher studies, with subject knowledge, analytical skills and practical lab work.</p><a href="https://tjmhss.in/programs">Read More</a></div></div>
+  </div>
+</div></section>
+
+<section class="nums"><div class="wrap">
+  <div><h2>Our school toppers</h2><p>Congratulations to our board exam toppers of 2025-2026.</p></div>
+  <div class="nt" style="--c:var(--yellow)"><img src="../assets/site/topper-xii.jpg" alt="S. Hasitha"><div><div class="n">566<small>/600</small></div><b>S. Hasitha</b><span>XII Std topper</span></div></div>
+  <div class="nt" style="--c:var(--red)"><img src="../assets/site/topper-x.jpg" alt="Binil Nissi-E"><div><div class="n">464<small>/500</small></div><b>Binil Nissi-E</b><span>X Std topper</span></div></div>
+</div></section>
+
+<section class="gal"><div class="wrap">
+  <div class="hd"><h2>Life on our campus</h2><div class="tabs"><button aria-pressed="true" data-f="">Everything</button><button aria-pressed="false" data-f="learn">Learning</button><button aria-pressed="false" data-f="play">Activities</button><button aria-pressed="false" data-f="event">Events</button></div></div>
+  <div class="g">
+    <figure data-k="play" style="--c:var(--red)"><img src="../assets/photos/p237.jpg" style="object-position:50% 20%" alt="Karate winners with trophies"><figcaption>Karate</figcaption></figure>
+    <figure data-k="learn" style="--c:var(--blue)"><img src="../assets/photos/p379.jpg" alt="Chemistry lab"><figcaption>Science lab</figcaption></figure>
+    <figure data-k="event" style="--c:var(--yellow);--t:var(--navy)"><img src="../assets/site/news-pongal.jpg" alt="Pongal celebration"><figcaption>Pongal</figcaption></figure>
+    <figure data-k="play" style="--c:#17825A"><img src="../assets/site/act-silambam.jpg" alt="Silambam practice"><figcaption>Silambam</figcaption></figure>
+    <figure data-k="learn" style="--c:var(--yellow);--t:var(--navy)"><img src="../assets/photos/p89.jpg" alt="Kindergarten class with a digital board"><figcaption>Digital board</figcaption></figure>
+    <figure data-k="play" style="--c:#17825A"><img src="../assets/site/act-chess.jpg" alt="Chess"><figcaption>Chess</figcaption></figure>
+    <figure data-k="event" style="--c:var(--blue)"><img src="../assets/site/news-sports.jpg" alt="Sports Day"><figcaption>Sports Day</figcaption></figure>
+    <figure data-k="learn" style="--c:var(--red)"><img src="../assets/photos/p410.jpg" alt="Computer lab"><figcaption>Computer lab</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="faq"><div class="wrap">
+  <div class="side"><h2>Questions parents ask</h2><p>Want to know more? Talk to our school office.</p><a class="pill red" href="https://tjmhss.in/contact">Enquire Now</a></div>
+  <div>
+    <details open style="--c:var(--yellow)"><summary>Which classes do you have? <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p>Kindergarten, Primary School and up to Higher Secondary (Classes 11 and 12).</p></details>
+    <details style="--c:var(--red)"><summary>Which streams are there in Classes 11 and 12? <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p>Students choose streams like Science or Arts, with options such as Mathematics, Physics, Biology, Commerce, Economics, Accountancy and Computer Science.</p></details>
+    <details style="--c:var(--sky)"><summary>What activities can my child join? <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p>Chess, yoga, art and craft, silambam, and karate boost creativity, discipline, and focus.</p></details>
+  </div>
+</div></section>
+<script>
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.g figure').forEach(f=>f.hidden=!!b.dataset.f&&f.dataset.k!==b.dataset.f)});
+</script>
+</main>
+<iframe class="map" title="TJMHSS on Google Maps" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3916.982552945606!2d77.1918132544043!3d10.964689253561488!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba8534d2a110443%3A0x405bbf9c7d1ba521!2sThiru%20Janarthana%20Matriculation%20Higher%20Secondary%20School!5e0!3m2!1sen!2sin!4v1775287287404!5m2!1sen!2sin"></iframe>
+<footer class="site-footer">
+  <div class="card"><img src="../assets/site/logo.png" alt="TJMHSS and VLBJ Trust"></div>
+  <div class="links"><a href="https://tjmhss.in/">Home</a><a href="https://tjmhss.in/aboutus">About Us</a><a href="https://tjmhss.in/programs">Student Life@TJ</a><a href="https://tjmhss.in/academics">Beyond Academics</a><a href="https://tjmhss.in/gallery">Gallery</a><a href="https://tjmhss.in/contact">Contact</a><a href="https://tjmhss.in/guide/Home">Parent Guides</a></div>
+  <div class="copy">&copy; 2026 TJMHSS. All Rights Reserved. Powered by MI Media Labs</div>
+</footer>
+</body>
+</html>
