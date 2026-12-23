@@ -12,7 +12,7 @@ const slugs = process.env.ONLY ? process.env.ONLY.split(',') : ['1-sunny-classro
     await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } scrollTo(0, 0); });
     const MAP = 'data:image/jpeg;base64,' + fs.readFileSync(path.join(OUT, 'map.jpg')).toString('base64');
     await p.evaluate(src => { const f = document.querySelector('iframe.map'); if (f) { const i = document.createElement('img'); i.src = src; i.className = 'map'; i.style.objectFit = 'cover'; f.replaceWith(i); } }, MAP);
-    await p.addStyleTag({ content: '.float{animation:none!important}.site-header{position:relative!important}' });
+    await p.evaluate(() => document.querySelectorAll('details.more').forEach(d => d.open = true)); await p.addStyleTag({ content: '.float{animation:none!important}.site-header{position:relative!important}' });
     await new Promise(r => setTimeout(r, process.env.BASE ? 4000 : 1200));
     await p.screenshot({ path: path.join(OUT, `${s}-${tag}.png`), fullPage: true });
     const hh = await p.evaluate(() => document.body.scrollHeight); console.log(s, tag, hh, 'sideways', await p.evaluate(() => document.documentElement.scrollWidth - innerWidth), 'broken', await p.evaluate(() => [...document.images].filter(i => !i.naturalWidth).map(i => i.src)));
